@@ -31,29 +31,29 @@ export function DashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
-          Welcome back, {user?.fullName?.split(' ')[0]}
+        <h1 className="text-2xl font-bold tracking-tight text-white">
+          Welcome back, {user?.fullName?.split(' ')[0]?.toLowerCase()}
         </h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400">Here's what's happening today.</p>
+        <p className="mt-1 text-sm text-slate-400">Here's what's happening today.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card className="flex items-start gap-3">
-          <div className="rounded-lg bg-brand-50 p-2 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+        <Card className="flex items-center gap-4">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-blue-950/40 text-blue-400 border border-blue-900/30">
             <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-sm font-medium text-gray-500 dark:text-gray-400">Your role</h2>
-            <p className="mt-1 text-lg font-semibold text-gray-900 dark:text-gray-100">{user?.role}</p>
+            <h2 className="text-sm font-medium text-slate-400">Your role</h2>
+            <p className="mt-1 text-lg font-bold text-white tracking-wide">{user?.role}</p>
           </div>
         </Card>
 
-        <Card className="flex items-start gap-3">
-          <div className="rounded-lg bg-brand-50 p-2 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+        <Card className="flex items-center gap-4">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-blue-950/40 text-blue-400 border border-blue-900/30">
             <Clock className="h-5 w-5" />
           </div>
           <div className="flex-1">
-            <h2 className="text-sm font-medium text-gray-500 dark:text-gray-400">Today's attendance</h2>
+            <h2 className="text-sm font-medium text-slate-400">Today's attendance</h2>
             {isLoadingToday ? (
               <Spinner />
             ) : today ? (
@@ -61,31 +61,31 @@ export function DashboardPage() {
                 <Badge tone={today.status === 'LATE' ? 'yellow' : today.status === 'HALF_DAY' ? 'red' : 'green'}>
                   {today.status}
                 </Badge>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <p className="text-sm text-slate-300">
                   In: {formatTime(today.clockIn)} · Out: {formatTime(today.clockOut)}
                 </p>
               </div>
             ) : (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">You haven't clocked in yet.</p>
+              <p className="mt-1 text-sm text-slate-400">You haven't clocked in yet.</p>
             )}
           </div>
         </Card>
 
-        <Card className="flex items-start gap-3">
-          <div className="rounded-lg bg-brand-50 p-2 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+        <Card className="flex items-center gap-4">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-blue-950/40 text-blue-400 border border-blue-900/30">
             <IdCard className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-sm font-medium text-gray-500 dark:text-gray-400">Your profile</h2>
+            <h2 className="text-sm font-medium text-slate-400">Your profile</h2>
             {isLoadingProfile ? (
               <Spinner />
             ) : profile ? (
-              <div className="mt-1 space-y-0.5 text-sm text-gray-700 dark:text-gray-300">
-                <p>{profile.designation ?? 'No designation set'}</p>
-                <p className="text-gray-500 dark:text-gray-400">{profile.departmentName ?? 'No department'}</p>
+              <div className="mt-1 space-y-0.5 text-sm text-slate-300">
+                <p>{profile.designation?.toLowerCase() ?? 'No designation set'}</p>
+                <p className="text-xs text-slate-400">{profile.departmentName ?? 'No department'}</p>
               </div>
             ) : (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">No employee profile linked.</p>
+              <p className="mt-1 text-sm text-slate-400">No employee profile linked.</p>
             )}
           </div>
         </Card>
