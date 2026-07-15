@@ -1,0 +1,13 @@
+package com.hrms.entity;
+
+public enum NotificationType {
+    LEAVE_SUBMITTED,
+    LEAVE_APPROVED,
+    LEAVE_REJECTED,
+    PAYSLIP_READY,
+    INTERVIEW_SCHEDULED,
+    APPRAISAL_ACTION_NEEDED,
+    APPRAISAL_CYCLE_STARTED,
+    FEEDBACK_RECEIVED,
+    GENERAL
+}
