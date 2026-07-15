@@ -65,7 +65,7 @@ export function Sidebar({ open }: { open: boolean }) {
     <aside
       className={clsx(
         'fixed inset-y-0 left-0 z-30 w-64 transform overflow-y-auto border-r border-gray-200 bg-white transition-transform dark:border-gray-800 dark:bg-gray-900',
-        'lg:static lg:translate-x-0',
+        'lg:translate-x-0',
         open ? 'translate-x-0' : '-translate-x-full',
       )}
     >
