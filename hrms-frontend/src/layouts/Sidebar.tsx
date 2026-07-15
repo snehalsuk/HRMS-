@@ -10,6 +10,7 @@ import {
   Target,
   Briefcase,
   ShieldCheck,
+  Moon,
   type LucideIcon,
 } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
@@ -70,8 +71,8 @@ export function Sidebar({ open }: { open: boolean }) {
       )}
     >
       <div className="flex h-16 items-center gap-2 border-b border-gray-200 px-6 dark:border-gray-800">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">
-          H
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+          <Moon className="h-4 w-4" fill="currentColor" />
         </div>
         <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-gray-100">HRMS</span>
       </div>
